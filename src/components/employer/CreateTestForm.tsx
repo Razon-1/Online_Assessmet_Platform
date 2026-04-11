@@ -136,7 +136,7 @@ export const CreateTestForm: React.FC = () => {
           {step === 'basic-info' && (
             <BasicInfoForm
               onSubmit={handleBasicInfoSubmit}
-              initialData={currentTest}
+              initialData={currentTest || undefined}
             />
           )}
           {step === 'questions' && (

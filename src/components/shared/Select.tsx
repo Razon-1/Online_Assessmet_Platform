@@ -1,5 +1,5 @@
 import React from 'react';
-import { FieldError, Controller, Control } from 'react-hook-form';
+import { FieldError, Control } from 'react-hook-form';
 
 interface SelectOption {
   value: string | number;

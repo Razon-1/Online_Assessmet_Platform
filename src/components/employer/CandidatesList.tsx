@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAppSelector } from '../../hooks';
-import { Card, CardBody, CardHeader, Button, Pagination } from '../shared';
+import { Card, CardBody, Button, Pagination } from '../shared';
 import { mockCandidatesData } from '../../utils';
 
 const CANDIDATES_PER_PAGE = 10;

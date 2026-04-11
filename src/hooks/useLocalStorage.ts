@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-
 export const useLocalStorage = <T,>(key: string, initialValue: T) => {
   // Get stored value
   const getStoredValue = (): T => {

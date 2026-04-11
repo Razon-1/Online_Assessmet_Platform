@@ -1,6 +1,5 @@
 import { OnlineTest, Question } from '../store/testSlice';
 
-// Mock Test Data
 export const mockTestsData: OnlineTest[] = [
   {
     id: '1',
@@ -8,7 +7,7 @@ export const mockTestsData: OnlineTest[] = [
     totalCandidates: 10000,
     totalSlots: 3,
     questionSetCount: 3,
-    questionType: 'MCQ',
+    questionType: 'mcq',
     startTime: '2024-04-15T09:00:00',
     endTime: '2024-04-15T11:00:00',
     duration: 30,
@@ -39,7 +38,7 @@ export const mockTestsData: OnlineTest[] = [
     totalCandidates: 10000,
     totalSlots: 3,
     questionSetCount: 3,
-    questionType: 'MCQ',
+    questionType: 'mcq',
     startTime: '2024-04-16T09:00:00',
     endTime: '2024-04-16T11:00:00',
     duration: 30,
@@ -53,7 +52,7 @@ export const mockTestsData: OnlineTest[] = [
     totalCandidates: 10000,
     totalSlots: 3,
     questionSetCount: 3,
-    questionType: 'MCQ',
+    questionType: 'mcq',
     startTime: '2024-04-17T09:00:00',
     endTime: '2024-04-17T11:00:00',
     duration: 30,
@@ -67,7 +66,7 @@ export const mockTestsData: OnlineTest[] = [
     totalCandidates: 10000,
     totalSlots: 3,
     questionSetCount: 3,
-    questionType: 'MCQ',
+    questionType: 'mcq',
     startTime: '2024-04-18T09:00:00',
     endTime: '2024-04-18T11:00:00',
     duration: 30,

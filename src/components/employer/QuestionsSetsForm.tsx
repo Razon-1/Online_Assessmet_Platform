@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { addQuestion, updateQuestion, deleteQuestion } from '../../store/testSlice';
-import { Button, Modal } from '../shared';
 import QuestionFormModal from './QuestionFormModal';
 import QuestionItem from './QuestionItem';
 

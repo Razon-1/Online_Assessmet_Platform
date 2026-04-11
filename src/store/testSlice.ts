@@ -15,7 +15,7 @@ export interface OnlineTest {
   totalCandidates: number;
   totalSlots: number;
   questionSetCount: number;
-  questionType: string;
+  questionType: 'mcq' | 'checkbox' | 'text' | 'mixed';
   startTime: string;
   endTime: string;
   duration: number;

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Question } from '../../store/testSlice';
-import { Input, Textarea } from '../shared';
+import { Textarea } from '../shared';
 
 interface QuestionDisplayProps {
   question: Question;

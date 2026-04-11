@@ -1,15 +1,13 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { setTests } from '../../store/testSlice';
 import { mockTestsData } from '../../utils';
-import { Button, Card, Pagination } from '../shared';
+import { Card, Pagination } from '../shared';
 import ExamCard from './ExamCard';
 
 const EXAMS_PER_PAGE = 6;
 
 export const CandidateDashboard: React.FC = () => {
-  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const tests = useAppSelector((state) => state.tests.tests);
   const [currentPage, setCurrentPage] = useState(1);

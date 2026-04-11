@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useForm, useFieldArray } from 'react-hook-form';
+import React, { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { questionSchema, QuestionFormData } from '../../utils';
 
@@ -16,11 +16,11 @@ const QuestionFormModal: React.FC<QuestionFormModalProps> = ({
   onSubmit,
   initialData,
 }) => {
+  const [optionsCount, setOptionsCount] = useState(4);
   const {
     register,
     handleSubmit,
     watch,
-    control,
     formState: { errors },
     reset,
   } = useForm<QuestionFormData>({
@@ -30,11 +30,6 @@ const QuestionFormModal: React.FC<QuestionFormModalProps> = ({
       marks: 1,
       options: ['', '', '', ''],
     },
-  });
-
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: 'options' as any,
   });
 
   const questionType = watch('type');
@@ -241,8 +236,8 @@ const QuestionFormModal: React.FC<QuestionFormModalProps> = ({
                 <span style={{ color: '#ef4444' }}>*</span>
               </label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '12px' }}>
-                {fields.map((field, index) => (
-                  <div key={field.id} style={{ display: 'flex', gap: '8px' }}>
+                {Array.from({ length: optionsCount }).map((_, index) => (
+                  <div key={index} style={{ display: 'flex', gap: '8px' }}>
                     <input
                       placeholder={`Option ${index + 1}`}
                       {...register(`options.${index}` as any)}
@@ -256,10 +251,10 @@ const QuestionFormModal: React.FC<QuestionFormModalProps> = ({
                         outline: 'none',
                       }}
                     />
-                    {fields.length > 2 && (
+                    {optionsCount > 2 && (
                       <button
                         type="button"
-                        onClick={() => remove(index)}
+                        onClick={() => setOptionsCount(optionsCount - 1)}
                         style={{
                           padding: '8px 12px',
                           color: '#ef4444',
@@ -278,7 +273,7 @@ const QuestionFormModal: React.FC<QuestionFormModalProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => append('')}
+                onClick={() => setOptionsCount(optionsCount + 1)}
                 style={{
                   color: '#6366f1',
                   background: 'none',

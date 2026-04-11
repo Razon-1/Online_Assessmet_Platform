@@ -56,7 +56,7 @@ const candidateExamSlice = createSlice({
     submitExam: (state) => {
       state.isSubmitted = true;
     },
-    resetExam: (state) => {
+    resetExam: (_state) => {
       return initialState;
     },
   },

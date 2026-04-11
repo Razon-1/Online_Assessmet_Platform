@@ -22,7 +22,7 @@ export const EmployerLogin: React.FC = () => {
 
   const onSubmit = async (data: LoginFormData) => {
     try {
-      const user = await mockAuthService.login(data.email, data.password, 'employer');
+      const user = await mockAuthService.login(data.email, data.password, 'employer') as any;
       mockAuthService.setCurrentUser(user);
       dispatch(
         loginSuccess({
